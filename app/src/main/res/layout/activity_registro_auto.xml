@@ -136,6 +136,15 @@
             app:layout_constraintTop_toBottomOf="@id/etPrecio"
             app:layout_constraintBottom_toBottomOf="parent" />
 
+        <Button
+            android:id="@+id/btnVerLista"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Ver Lista de Autos"
+            android:backgroundTint="#4CAF50"
+            app:layout_constraintTop_toBottomOf="@id/btnGuardar" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

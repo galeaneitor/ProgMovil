@@ -1,5 +1,6 @@
 package com.incade.myapplication;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -51,6 +52,14 @@ public class RegistroAutoActivity extends AppCompatActivity {
                 guardarAuto();
             }
         });
+        Button btnVerLista = findViewById(R.id.btnVerLista);
+        btnVerLista.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(RegistroAutoActivity.this, ListaAutosActivity.class);
+                startActivity(intent);
+            }
+        });
     }
 
     private void guardarAuto() {
@@ -81,6 +90,7 @@ public class RegistroAutoActivity extends AppCompatActivity {
             Toast.makeText(this, "Error al guardar el auto", Toast.LENGTH_SHORT).show();
         }
     }
+
 
     private void limpiarCampos() {
         etMarca.setText("");

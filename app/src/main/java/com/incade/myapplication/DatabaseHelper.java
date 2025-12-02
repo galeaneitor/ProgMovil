@@ -2,25 +2,26 @@ package com.incade.myapplication;
 
 import android.content.ContentValues;
 import android.content.Context;
+import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     // Nombre de la base de datos
-    private static final String DATABASE_NAME = "AutosDB";
-    private static final int DATABASE_VERSION = 1;
+    public static final String DATABASE_NAME = "AutosDB";
+    public static final int DATABASE_VERSION = 1;
 
     // Nombre de la tabla
-    private static final String TABLE_AUTOS = "autos";
+    public static final String TABLE_AUTOS = "autos";
 
     // Nombres de las columnas
-    private static final String COLUMN_ID = "id";
-    private static final String COLUMN_MARCA = "marca";
-    private static final String COLUMN_MODELO = "modelo";
-    private static final String COLUMN_ANIO = "anio";
-    private static final String COLUMN_MOTOR = "motor";
-    private static final String COLUMN_PRECIO = "precio";
+    public static final String COLUMN_ID = "id";
+    public static final String COLUMN_MARCA = "marca";
+    public static final String COLUMN_MODELO = "modelo";
+    public static final String COLUMN_ANIO = "anio";
+    public static final String COLUMN_MOTOR = "motor";
+    public static final String COLUMN_PRECIO = "precio";
 
     // Constructor
     public DatabaseHelper(Context context) {
@@ -68,5 +69,19 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         // si result es -1 significa que fallo la insercion
         return result != -1;
+    }
+
+    // metodo para obtener todos los autos
+    public Cursor obtenerTodosLosAutos() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        return db.rawQuery("SELECT * FROM " + TABLE_AUTOS + " ORDER BY id DESC", null);
+    }
+
+    // metodo para eliminar un auto por ID
+    public boolean eliminarAuto(int id) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        int result = db.delete(TABLE_AUTOS, COLUMN_ID + " = ?", new String[]{String.valueOf(id)});
+        db.close();
+        return result > 0;
     }
 }
